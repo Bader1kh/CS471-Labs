@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Publishers{% endblock title %}
+
+{% block content %}
+<h1>Publisher Results</h1>
+
+{% for publisher in publishers %}
+    <h2>{{ publisher.name }}</h2>
+
+    {% if task == 'stock' %}
+        <p>Total book stock: {{ publisher.total_stock|default_if_none:0 }}</p>
+    {% elif task == 'oldest' %}
+        <p>Oldest book publication date:
+            {{ publisher.oldest_pubdate|default_if_none:"No books" }}
+        </p>
+    {% elif task == 'prices' %}
+        <p>Average: {{ publisher.average_price|default_if_none:"No books" }}</p>
+        <p>Minimum: {{ publisher.minimum_price|default_if_none:"No books" }}</p>
+        <p>Maximum: {{ publisher.maximum_price|default_if_none:"No books" }}</p>
+    {% elif task == 'ratings' %}
+        <p>Highly rated books: {{ publisher.highly_rated_count }}</p>
+        <p>Their total quantity:
+            {{ publisher.highly_rated_quantity|default_if_none:0 }}
+        </p>
+    {% elif task == 'matching' %}
+        <p>Matching books: {{ publisher.matching_count }}</p>
+    {% endif %}
+{% empty %}
+    <p>No publishers found.</p>
+{% endfor %}
+{% endblock content %}

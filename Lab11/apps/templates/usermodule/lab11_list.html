@@ -1,0 +1,30 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Students{% endblock title %}
+
+{% block content %}
+<h1>Students</h1>
+<a href="/users/lab11/{{ kind }}/add/">Add Student</a>
+
+{% for student in students %}
+    <p>
+        {{ student.name }} — Age: {{ student.age }} —
+
+        {% if kind == 'students2' %}
+            Addresses:
+            {% for address in student.addresses.all %}
+                {{ address.city }}
+            {% empty %}
+                None
+            {% endfor %}
+        {% else %}
+            Address: {{ student.address.city }}
+        {% endif %}
+
+        <a href="/users/lab11/{{ kind }}/{{ student.id }}/edit/">Edit</a>
+        <a href="/users/lab11/{{ kind }}/{{ student.id }}/delete/">Delete</a>
+    </p>
+{% empty %}
+    <p>No students found.</p>
+{% endfor %}
+{% endblock content %}

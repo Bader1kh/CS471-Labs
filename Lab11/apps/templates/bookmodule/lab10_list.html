@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Books{% endblock title %}
+
+{% block content %}
+<h1>Books — {{ part }}</h1>
+<a href="/books/{{ part }}/addbook">Add a book</a>
+
+{% for book in books %}
+    <p>
+        {{ book.id }} — {{ book.title }} —
+        {{ book.author }} — {{ book.price }} —
+        Edition {{ book.edition }}
+        <a href="/books/{{ part }}/editbook/{{ book.id }}">Edit</a>
+        <a href="/books/{{ part }}/deletebook/{{ book.id }}">Delete</a>
+    </p>
+{% empty %}
+    <p>No books found.</p>
+{% endfor %}
+{% endblock content %}

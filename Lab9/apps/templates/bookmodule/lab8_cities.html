@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Students by City{% endblock title %}
+
+{% block content %}
+<h1>Students by City</h1>
+{% for city in cities %}
+    <p>{{ city.city }}: {{ city.student_count }} students</p>
+{% empty %}
+    <p>No addresses have been added.</p>
+{% endfor %}
+{% endblock content %}

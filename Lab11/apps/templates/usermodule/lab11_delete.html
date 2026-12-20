@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Delete{% endblock title %}
+
+{% block content %}
+<h1>Confirm Delete</h1>
+<p>Delete {{ item }}?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+{% endblock content %}

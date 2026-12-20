@@ -1,0 +1,22 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Photos{% endblock title %}
+
+{% block content %}
+<h1>Photos</h1>
+<a href="/users/lab11/photos/add/">Upload Photo</a>
+
+{% for photo in photos %}
+    <div>
+        <p>{{ photo.name }}</p>
+        {% if photo.image %}
+            <img src="{{ photo.image.url }}"
+                 alt="{{ photo.name }}" width="180">
+        {% endif %}
+        <a href="/users/lab11/photos/{{ photo.id }}/edit/">Edit</a>
+        <a href="/users/lab11/photos/{{ photo.id }}/delete/">Delete</a>
+    </div>
+{% empty %}
+    <p>No photos uploaded.</p>
+{% endfor %}
+{% endblock content %}
